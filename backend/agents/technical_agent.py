@@ -5,6 +5,7 @@ Technical Specialist Agent - Handles complex technical issues.
 from crewai import Agent
 from langchain_openai import ChatOpenAI
 import os
+from ..utils.openrouter_client import create_llm
 
 
 class TechnicalAgent:
@@ -24,14 +25,10 @@ class TechnicalAgent:
         Initialize the Technical Agent.
         
         Args:
-            model_name: LLM model to use
+            model_name: LLM model to use (or OpenRouter model if USE_OPENROUTER=true)
             temperature: Model temperature (lower for more technical accuracy)
         """
-        self.llm = ChatOpenAI(
-            model=model_name,
-            temperature=temperature,
-            api_key=os.getenv("OPENAI_API_KEY")
-        )
+        self.llm = create_llm(model_name=model_name, temperature=temperature)
         
         self.agent = Agent(
             role="Technical Support Specialist",
