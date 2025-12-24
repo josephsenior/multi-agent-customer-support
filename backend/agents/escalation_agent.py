@@ -3,8 +3,7 @@ Escalation Manager Agent - Handles escalated issues.
 """
 
 from crewai import Agent
-from langchain_openai import ChatOpenAI
-import os
+
 from ..utils.openrouter_client import create_llm
 
 
@@ -25,7 +24,7 @@ class EscalationAgent:
         Initialize the Escalation Agent.
         
         Args:
-            model_name: LLM model to use (or OpenRouter model if USE_OPENROUTER=true)
+            model_name: Gemini model name to use
             temperature: Model temperature
         """
         self.llm = create_llm(model_name=model_name, temperature=temperature)
@@ -45,4 +44,5 @@ class EscalationAgent:
     def get_agent(self) -> Agent:
         """Get the CrewAI agent instance."""
         return self.agent
+
 

@@ -2,11 +2,11 @@
 Support service that integrates CrewAI agents with the database.
 """
 
-from typing import Optional, Dict, Any
+from typing import Any, Dict, Optional
+
 from sqlalchemy.orm import Session
 
 from ..agents.crew_manager import CrewManager
-from ..models.ticket import Ticket, TicketPriority
 from ..models.conversation import MessageCreate
 from ..services.conversation_service import ConversationService
 from ..services.ticket_service import TicketService
@@ -53,7 +53,7 @@ class SupportService:
             conversation = ConversationService.create_conversation(db, customer_id, ticket_id)
         
         # Add customer message
-        customer_msg = ConversationService.add_message(
+        _ = ConversationService.add_message(
             db,
             MessageCreate(
                 conversation_id=conversation.id,
@@ -76,7 +76,7 @@ class SupportService:
         agent_name = result.get("agent", "support_agent")
         
         # Add agent response
-        agent_msg = ConversationService.add_message(
+        _ = ConversationService.add_message(
             db,
             MessageCreate(
                 conversation_id=conversation.id,
@@ -90,7 +90,7 @@ class SupportService:
         if ticket_id:
             ticket = TicketService.get_ticket(db, ticket_id)
             if ticket and ticket.status.value == "open":
-                from ..models.ticket import TicketUpdate, TicketStatus
+                from ..models.ticket import TicketStatus, TicketUpdate
                 TicketService.update_ticket(
                     db,
                     ticket_id,

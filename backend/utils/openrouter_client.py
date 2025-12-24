@@ -1,51 +1,79 @@
-"""OpenRouter client utility for using free models as an alternative to OpenAI."""
+"""Gemini LLM client utility using LangChain's GooglePalm (API key).
+
+This helper constructs a LangChain `GooglePalm` chat model using an
+API key from the `GEMINI_API_KEY` environment variable.
+"""
 
 import os
+import sys
 from typing import Optional
-from langchain_openai import ChatOpenAI
+
+# DEBUG: snapshot at import time
+print("DEBUG import: os.environ GEMINI_MODEL =", repr(os.environ.get('GEMINI_MODEL')), file=sys.stderr)
+
+try:
+    _HAS_GOOGLE_PALM = True
+except Exception:
+    _HAS_GOOGLE_PALM = False
+
+from langchain_compat import init_chat_model  # noqa: E402
 
 
 def create_llm(
-    model_name: str = "gpt-4",
-    temperature: float = 0.7,
-    api_key: Optional[str] = None
-) -> ChatOpenAI:
-    """Create LLM instance with support for OpenAI or OpenRouter.
-    
-    Args:
-        model_name: Model name (OpenAI model or OpenRouter model)
-        temperature: Sampling temperature
-        api_key: API key (defaults to env vars)
-        
-    Returns:
-        ChatOpenAI instance configured for OpenAI or OpenRouter
-    """
-    use_openrouter = os.getenv("USE_OPENROUTER", "false").lower() == "true"
-    
-    if use_openrouter:
-        # Use OpenRouter
-        openrouter_key = api_key or os.getenv("OPENROUTER_API_KEY")
-        openrouter_model = os.getenv("OPENROUTER_MODEL", "tngtech/deepseek-r1t2-chimera:free")
-        
-        if not openrouter_key:
-            raise ValueError("OPENROUTER_API_KEY environment variable is required when USE_OPENROUTER=true")
-        
-        return ChatOpenAI(
-            model=openrouter_model,
-            temperature=temperature,
-            api_key=openrouter_key,
-            openai_api_base="https://openrouter.ai/api/v1",
-        )
-    else:
-        # Use OpenAI (default)
-        openai_key = api_key or os.getenv("OPENAI_API_KEY")
-        
-        if not openai_key:
-            raise ValueError("OPENAI_API_KEY environment variable is required")
-        
-        return ChatOpenAI(
-            model=model_name,
-            temperature=temperature,
-            api_key=openai_key,
+    model_name: Optional[str] = None,
+    temperature: Optional[float] = None,
+    api_key: Optional[str] = None,
+) -> object:
+    # DEBUG: snapshot at function entry
+    print("DEBUG create_llm entry: os.environ GEMINI_MODEL =", repr(os.environ.get('GEMINI_MODEL')), file=sys.stderr)
+    gemini_key = api_key or os.getenv("GEMINI_API_KEY")
+    gemini_model = model_name or os.getenv("GEMINI_MODEL", "gemini-3-flash-preview")
+
+    if gemini_key:
+        try:
+            import google.genai as genai
+
+            client = genai.Client(api_key=gemini_key)
+
+            class _GenAIWrapper:
+                def __init__(self, client, model, temperature=None):
+                    self.client = client
+                    self.model = model
+                    self.temperature = temperature
+
+                def invoke(self, prompt: str):
+                    return self.client.models.generate_content(model=self.model, contents=prompt)
+
+            print(f"DEBUG create_llm final: GEMINI_MODEL={gemini_model} GEMINI_KEY={'set' if bool(gemini_key) else 'unset'}", file=sys.stderr)
+            return _GenAIWrapper(client, gemini_model, temperature)
+        except Exception:
+            pass
+        except Exception:
+            pass
+
+    try:
+        from importlib import util
+
+        if util.find_spec("langchain_google_genai"):
+            from langchain_google_genai.chat_models import ChatGoogleGenerativeAI
+
+            kwargs = {"model": gemini_model}
+            if temperature is not None:
+                kwargs["temperature"] = temperature
+            if gemini_key is not None:
+                kwargs["api_key"] = gemini_key
+            return ChatGoogleGenerativeAI(**kwargs)
+    except Exception:
+        pass
+
+    try:
+        base_kwargs = {}
+        if temperature is not None:
+            base_kwargs["temperature"] = temperature
+        return init_chat_model(model_name=gemini_model, model_provider="google_genai", **base_kwargs)
+    except Exception as e:  # pragma: no cover - environment dependent
+        raise ImportError(
+            "Could not initialize Gemini model. Install google-genai SDK or langchain-google-genai. Original error: "
+            + str(e)
         )
 

@@ -268,7 +268,7 @@ Planned WebSocket implementation for:
 - **FastAPI**: Web framework
 - **SQLAlchemy**: ORM
 - **Pydantic**: Data validation
-- **OpenAI**: LLM provider
+- **Gemini**: LLM provider
 - **Uvicorn**: ASGI server
 
 ## Deployment
@@ -291,4 +291,5 @@ Containerization for easy deployment:
 - Dockerfile for application
 - docker-compose for full stack
 - Environment variable configuration
+
 

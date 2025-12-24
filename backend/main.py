@@ -3,7 +3,6 @@ Main entry point for the application.
 """
 
 import uvicorn
-from .api.main import app
 
 if __name__ == "__main__":
     uvicorn.run(

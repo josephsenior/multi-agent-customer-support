@@ -2,20 +2,20 @@
 Pytest configuration and fixtures.
 """
 
-import pytest
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from fastapi.testclient import TestClient
 import os
 import sys
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 
 # Add parent directory to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from backend.models.ticket import Base
-from backend.database.database import get_db
 from backend.api.main import app
-
+from backend.database.database import get_db
+from backend.models.ticket import Base
 
 # Test database URL
 TEST_DATABASE_URL = "sqlite:///./test_customer_support.db"

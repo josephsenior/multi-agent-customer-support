@@ -2,9 +2,8 @@
 Unit tests for ConversationService.
 """
 
-import pytest
-from backend.services.conversation_service import ConversationService
 from backend.models.conversation import MessageCreate
+from backend.services.conversation_service import ConversationService
 
 
 def test_create_conversation(db_session):
@@ -20,8 +19,8 @@ def test_create_conversation(db_session):
 
 def test_create_conversation_with_ticket(db_session, sample_ticket_data):
     """Test creating a conversation with a ticket."""
-    from backend.services.ticket_service import TicketService
     from backend.models.ticket import TicketCreate
+    from backend.services.ticket_service import TicketService
     
     # Create a ticket first
     ticket = TicketService.create_ticket(db_session, TicketCreate(**sample_ticket_data))
@@ -108,8 +107,8 @@ def test_get_messages(db_session):
 
 def test_get_conversation_by_ticket(db_session, sample_ticket_data):
     """Test retrieving conversation by ticket ID."""
-    from backend.services.ticket_service import TicketService
     from backend.models.ticket import TicketCreate
+    from backend.services.ticket_service import TicketService
     
     # Create a ticket
     ticket = TicketService.create_ticket(db_session, TicketCreate(**sample_ticket_data))

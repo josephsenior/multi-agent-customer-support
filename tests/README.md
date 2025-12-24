@@ -1,4 +1,4 @@
-# Test Suite
+﻿# Test Suite
 
 Comprehensive test suite for the Multi-Agent Customer Support System.
 
@@ -97,7 +97,8 @@ Tests use:
 ## Notes
 
 - Tests use a separate test database to avoid affecting production data
-- CrewAI agents are mocked in integration tests to avoid OpenAI API calls
+- CrewAI agents are mocked in integration tests to avoid Gemini API calls
 - All database operations are rolled back after each test
 - Tests are designed to be fast and independent
+
 

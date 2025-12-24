@@ -2,8 +2,6 @@
 Unit tests for API endpoints.
 """
 
-import pytest
-from backend.models.ticket import TicketCreate, TicketStatus, TicketPriority
 
 
 def test_root_endpoint(client):

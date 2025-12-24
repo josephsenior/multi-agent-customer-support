@@ -2,14 +2,15 @@
 Crew Manager - Orchestrates the multi-agent crew.
 """
 
-from typing import Optional, Dict, Any
+from typing import Any, Dict, Optional
+
 from crewai import Crew, Process
 from crewai.task import Task
 
-from .support_agent import SupportAgent
-from .technical_agent import TechnicalAgent
 from .escalation_agent import EscalationAgent
 from .qa_agent import QAAgent
+from .support_agent import SupportAgent
+from .technical_agent import TechnicalAgent
 
 
 class CrewManager:

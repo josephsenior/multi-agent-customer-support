@@ -2,10 +2,13 @@
 Unit tests for TicketService.
 """
 
-import pytest
-from datetime import datetime
+from backend.models.ticket import (
+    TicketCreate,
+    TicketPriority,
+    TicketStatus,
+    TicketUpdate,
+)
 from backend.services.ticket_service import TicketService
-from backend.models.ticket import TicketCreate, TicketUpdate, TicketStatus, TicketPriority
 
 
 def test_create_ticket(db_session, sample_ticket_data):

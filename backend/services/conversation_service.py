@@ -3,9 +3,16 @@ Conversation service for managing conversations and messages.
 """
 
 from typing import List, Optional
+
 from sqlalchemy.orm import Session
 
-from ..models.conversation import Conversation, Message, MessageCreate, ConversationDB, MessageDB
+from ..models.conversation import (
+    Conversation,
+    ConversationDB,
+    Message,
+    MessageCreate,
+    MessageDB,
+)
 
 
 class ConversationService:

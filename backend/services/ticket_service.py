@@ -2,12 +2,12 @@
 Ticket service for managing tickets.
 """
 
-from typing import List, Optional
-from sqlalchemy.orm import Session
 from datetime import datetime
+from typing import List, Optional
 
-from ..models.ticket import Ticket, TicketCreate, TicketUpdate, TicketStatus, TicketDB
-from ..models.conversation import ConversationDB
+from sqlalchemy.orm import Session
+
+from ..models.ticket import Ticket, TicketCreate, TicketDB, TicketStatus, TicketUpdate
 
 
 class TicketService:

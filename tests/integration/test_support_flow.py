@@ -2,11 +2,13 @@
 Integration tests for the complete support flow.
 """
 
+from unittest.mock import MagicMock, patch
+
 import pytest
-from unittest.mock import patch, MagicMock
+
+from backend.models.ticket import TicketCreate
 from backend.services.support_service import SupportService
 from backend.services.ticket_service import TicketService
-from backend.models.ticket import TicketCreate
 
 
 @pytest.fixture

@@ -2,37 +2,89 @@
 FastAPI main application.
 """
 
-from fastapi import FastAPI, Depends, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import HTMLResponse
-from sqlalchemy.orm import Session
-from typing import List, Optional
-from pydantic import BaseModel
 import os
+from typing import List, Optional
+
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware import Middleware
+from starlette.types import ASGIApp
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+from sqlalchemy.orm import Session
+from fastapi import FastAPI as _FastAPI
+from starlette.middleware.errors import ServerErrorMiddleware
+from starlette.middleware.exceptions import ExceptionMiddleware
+from fastapi.middleware.asyncexitstack import AsyncExitStackMiddleware
 
 from ..database.database import get_db, init_db
+from ..models.conversation import Conversation
 from ..models.ticket import Ticket, TicketCreate, TicketUpdate
-from ..models.conversation import Conversation, Message, MessageCreate
-from ..services.ticket_service import TicketService
 from ..services.conversation_service import ConversationService
 from ..services.support_service import SupportService
+from ..services.ticket_service import TicketService
 
 # Initialize FastAPI app
+middleware = [
+    (
+        CORSMiddleware,
+        {
+            "allow_origins": ["*"],  # In production, specify actual origins
+            "allow_credentials": True,
+            "allow_methods": ["*"],
+            "allow_headers": ["*"],
+        },
+    )
+]
+
 app = FastAPI(
     title="Customer Support Agent API",
     description="Multi-agent customer support system using CrewAI",
-    version="1.0.0"
+    version="1.0.0",
+    middleware=middleware,
 )
 
-# CORS middleware
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # In production, specify actual origins
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+
+# Compatibility patch: make FastAPI.build_middleware_stack accept both
+# 2-element (cls, options) and 3-element (cls, args, kwargs) middleware items
+def _patched_build_middleware_stack(self) -> "ASGIApp":
+    debug = self.debug
+    error_handler = None
+    exception_handlers = {}
+
+    for key, value in self.exception_handlers.items():
+        if key in (500, Exception):
+            error_handler = value
+        else:
+            exception_handlers[key] = value
+
+    middleware = (
+        [Middleware(ServerErrorMiddleware, handler=error_handler, debug=debug)]
+        + self.user_middleware
+        + [
+            Middleware(
+                ExceptionMiddleware, handlers=exception_handlers, debug=debug
+            ),
+            Middleware(AsyncExitStackMiddleware),
+        ]
+    )
+
+    app = self.router
+    for item in reversed(middleware):
+        parts = tuple(item)
+        if len(parts) == 2:
+            cls, options = parts
+            app = cls(app=app, **(options or {}))
+        elif len(parts) == 3:
+            cls, args, kwargs = parts
+            app = cls(app=app, *args, **(kwargs or {}))
+        else:
+            raise ValueError("Unsupported middleware format")
+    return app
+
+
+_FastAPI.build_middleware_stack = _patched_build_middleware_stack
 
 # Initialize database on startup
 @app.on_event("startup")

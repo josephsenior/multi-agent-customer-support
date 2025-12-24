@@ -3,8 +3,7 @@ Quality Assurance Agent - Reviews and ensures quality.
 """
 
 from crewai import Agent
-from langchain_openai import ChatOpenAI
-import os
+
 from ..utils.openrouter_client import create_llm
 
 
@@ -25,7 +24,7 @@ class QAAgent:
         Initialize the QA Agent.
         
         Args:
-            model_name: LLM model to use (or OpenRouter model if USE_OPENROUTER=true)
+            model_name: Gemini model name to use
             temperature: Model temperature (lower for consistent evaluation)
         """
         self.llm = create_llm(model_name=model_name, temperature=temperature)
@@ -44,4 +43,5 @@ class QAAgent:
     def get_agent(self) -> Agent:
         """Get the CrewAI agent instance."""
         return self.agent
+
 

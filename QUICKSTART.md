@@ -6,7 +6,7 @@ Get the Multi-Agent Customer Support System up and running in minutes.
 
 Make sure you have:
 - Python 3.8 or higher installed
-- An OpenAI API key
+- An Gemini API key
 - pip package manager
 
 ## Installation Steps
@@ -21,15 +21,15 @@ pip install -r requirements.txt
 
 ```bash
 # Linux/Mac
-export OPENAI_API_KEY="your-api-key-here"
+export GEMINI_API_KEY="your-api-key-here"
 
 # Windows PowerShell
-$env:OPENAI_API_KEY="your-api-key-here"
+$env:GEMINI_API_KEY="your-api-key-here"
 ```
 
 Or create a `.env` file in the project root:
 ```
-OPENAI_API_KEY=your-api-key-here
+GEMINI_API_KEY=your-api-key-here
 ```
 
 ### 3. Start the Server
@@ -124,9 +124,9 @@ The **QA Agent** reviews responses to ensure they meet quality standards for acc
 
 ## Troubleshooting
 
-### "OpenAI API key is required"
+### "Gemini API key is required"
 
-Make sure you've set the `OPENAI_API_KEY` environment variable or it's in your `.env` file.
+Make sure you've set the `GEMINI_API_KEY` environment variable or it's in your `.env` file.
 
 ### "Module not found" errors
 
@@ -154,4 +154,5 @@ uvicorn backend.api.main:app --port 8001
 - Review the conversation history in the database
 
 Happy supporting!
+
 

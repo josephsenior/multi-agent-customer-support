@@ -2,10 +2,11 @@
 Database connection and session management.
 """
 
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, Session
-from typing import Generator
 import os
+from typing import Generator
+
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session, sessionmaker
 
 # Database URL - defaults to SQLite
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./customer_support.db")
@@ -23,13 +24,11 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 def init_db():
     """Initialize database tables."""
     # Import all models to register them with their Base
-    from ..models.ticket import TicketDB, Base as TicketBase
-    from ..models.conversation import ConversationDB, MessageDB, Base as ConvBase
-    
     # Create all tables - both bases share the same metadata
     # We need to combine them
-    from sqlalchemy import MetaData
-    metadata = MetaData()
+
+    from ..models.conversation import Base as ConvBase
+    from ..models.ticket import Base as TicketBase
     
     # Import all tables
     for table in TicketBase.metadata.tables.values():

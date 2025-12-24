@@ -1,4 +1,9 @@
-# Multi-Agent Customer Support System
+﻿#  Multi-Agent Customer Support System
+
+[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-green.svg)](https://fastapi.tiangolo.com/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CrewAI](https://img.shields.io/badge/CrewAI-0.1+-purple.svg)](https://www.crewai.com/)
 
 A production-ready customer support system powered by CrewAI's multi-agent framework. This system uses specialized AI agents working together to provide intelligent, context-aware customer support through a modern web interface.
 
@@ -38,7 +43,7 @@ The system uses four specialized CrewAI agents:
 ### Prerequisites
 
 - Python 3.8 or higher
-- OpenAI API key
+- Gemini API key
 - pip package manager
 
 ### Setup
@@ -56,13 +61,13 @@ pip install -r requirements.txt
 3. **Set up environment variables**:
 ```bash
 # On Linux/Mac
-export OPENAI_API_KEY="your-api-key-here"
+export GEMINI_API_KEY="your-api-key-here"
 
 # On Windows (PowerShell)
-$env:OPENAI_API_KEY="your-api-key-here"
+$env:GEMINI_API_KEY="your-api-key-here"
 
 # Or create a .env file
-echo "OPENAI_API_KEY=your-api-key-here" > .env
+echo "GEMINI_API_KEY=your-api-key-here" > .env
 ```
 
 4. **Initialize the database**:
@@ -186,12 +191,12 @@ customer_support_agent/
 
 ### Environment Variables
 
-- `OPENAI_API_KEY`: Required for CrewAI agents
+- `GEMINI_API_KEY`: Required for CrewAI agents
 - `DATABASE_URL`: Database connection string (defaults to SQLite)
 
 ### Model Selection
 
-You can configure which OpenAI model to use in the agent initialization. The default is `gpt-4`, but you can use:
+You can configure which Gemini model to use in the agent initialization. The default is `gpt-4`, but you can use:
 - `gpt-4`: Best quality
 - `gpt-4-turbo`: Good balance
 - `gpt-3.5-turbo`: Faster, lower cost
@@ -227,15 +232,26 @@ The UI uses **FastAPI + HTML/JS** instead of Streamlit, providing:
 - Multi-language support
 - Voice interface
 
-## Contributing
+##  Tech Stack
 
-Contributions are welcome! Feel free to submit issues or pull requests.
+- **CrewAI**: Multi-agent framework with role-based agents
+- **FastAPI**: High-performance REST API backend
+- **SQLite/PostgreSQL**: Persistent data storage
+- **Python 3.8+**: Core language
 
-## License
+##  Use Cases
 
-MIT License - see LICENSE file for details
+- **Customer Support**: Automated customer service with intelligent routing
+- **Ticket Management**: Full ticket lifecycle management
+- **Multi-Agent Collaboration**: Specialized agents working together
+- **Priority Handling**: Different workflows for different priority levels
 
-## Support
+##  Contributing
 
-For questions or issues, please open an issue on GitHub.
+Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
+
+##  License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
 
