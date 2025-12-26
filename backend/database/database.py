@@ -14,7 +14,7 @@ DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./customer_support.db")
 # Create engine
 engine = create_engine(
     DATABASE_URL,
-    connect_args={"check_same_thread": False} if "sqlite" in DATABASE_URL else {}
+    connect_args={"check_same_thread": False} if "sqlite" in DATABASE_URL else {},
 )
 
 # Create session factory
@@ -29,7 +29,7 @@ def init_db():
 
     from ..models.conversation import Base as ConvBase
     from ..models.ticket import Base as TicketBase
-    
+
     # Import all tables
     for table in TicketBase.metadata.tables.values():
         table.create(bind=engine, checkfirst=True)
@@ -40,7 +40,7 @@ def init_db():
 def get_db() -> Generator[Session, None, None]:
     """
     Database session dependency for FastAPI.
-    
+
     Yields:
         Database session
     """
@@ -49,4 +49,3 @@ def get_db() -> Generator[Session, None, None]:
         yield db
     finally:
         db.close()
-

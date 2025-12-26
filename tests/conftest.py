@@ -22,8 +22,7 @@ TEST_DATABASE_URL = "sqlite:///./test_customer_support.db"
 
 # Create test engine
 test_engine = create_engine(
-    TEST_DATABASE_URL,
-    connect_args={"check_same_thread": False}
+    TEST_DATABASE_URL, connect_args={"check_same_thread": False}
 )
 
 # Create test session factory
@@ -35,7 +34,7 @@ def db_session():
     """Create a fresh database session for each test."""
     # Create tables
     Base.metadata.create_all(bind=test_engine)
-    
+
     # Create session
     session = TestSessionLocal()
     try:
@@ -49,12 +48,13 @@ def db_session():
 @pytest.fixture(scope="function")
 def client(db_session):
     """Create a test client with database override."""
+
     def override_get_db():
         try:
             yield db_session
         finally:
             pass
-    
+
     app.dependency_overrides[get_db] = override_get_db
     test_client = TestClient(app)
     yield test_client
@@ -68,7 +68,7 @@ def sample_ticket_data():
         "customer_id": "test_customer_001",
         "subject": "Test Issue",
         "description": "This is a test issue description",
-        "priority": "medium"
+        "priority": "medium",
     }
 
 
@@ -78,6 +78,5 @@ def sample_message_data():
     return {
         "customer_id": "test_customer_001",
         "message": "I need help with my account",
-        "priority": "medium"
+        "priority": "medium",
     }
-

@@ -7,4 +7,3 @@ from .support_service import SupportService
 from .ticket_service import TicketService
 
 __all__ = ["TicketService", "ConversationService", "SupportService"]
-

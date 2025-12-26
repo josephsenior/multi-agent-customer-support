@@ -1,4 +1,3 @@
 """
 FastAPI API endpoints.
 """
-

@@ -63,9 +63,7 @@ def _patched_build_middleware_stack(self) -> "ASGIApp":
         [Middleware(ServerErrorMiddleware, handler=error_handler, debug=debug)]
         + self.user_middleware
         + [
-            Middleware(
-                ExceptionMiddleware, handlers=exception_handlers, debug=debug
-            ),
+            Middleware(ExceptionMiddleware, handlers=exception_handlers, debug=debug),
             Middleware(AsyncExitStackMiddleware),
         ]
     )
@@ -86,14 +84,17 @@ def _patched_build_middleware_stack(self) -> "ASGIApp":
 
 _FastAPI.build_middleware_stack = _patched_build_middleware_stack
 
+
 # Initialize database on startup
 @app.on_event("startup")
 async def startup_event():
     """Initialize database on application startup."""
     init_db()
 
+
 # Lazy initialization of support service
 _support_service = None
+
 
 def get_support_service():
     """Get or create support service instance."""
@@ -147,9 +148,7 @@ async def get_customer_tickets(customer_id: str, db: Session = Depends(get_db)):
 
 @app.patch("/api/tickets/{ticket_id}", response_model=Ticket)
 async def update_ticket(
-    ticket_id: int,
-    ticket_update: TicketUpdate,
-    db: Session = Depends(get_db)
+    ticket_id: int, ticket_update: TicketUpdate, db: Session = Depends(get_db)
 ):
     """Update a ticket."""
     ticket = TicketService.update_ticket(db, ticket_id, ticket_update)
@@ -170,9 +169,7 @@ async def delete_ticket(ticket_id: int, db: Session = Depends(get_db)):
 # Conversation endpoints
 @app.post("/api/conversations", response_model=Conversation)
 async def create_conversation(
-    customer_id: str,
-    ticket_id: Optional[int] = None,
-    db: Session = Depends(get_db)
+    customer_id: str, ticket_id: Optional[int] = None, db: Session = Depends(get_db)
 ):
     """Create a new conversation."""
     return ConversationService.create_conversation(db, customer_id, ticket_id)
@@ -204,11 +201,9 @@ class MessageRequest(BaseModel):
     ticket_id: Optional[int] = None
     priority: str = "medium"
 
+
 @app.post("/api/support/message")
-async def handle_message(
-    request: MessageRequest,
-    db: Session = Depends(get_db)
-):
+async def handle_message(request: MessageRequest, db: Session = Depends(get_db)):
     """Handle a customer message and get agent response."""
     try:
         support_service = get_support_service()
@@ -218,7 +213,7 @@ async def handle_message(
             message=request.message,
             conversation_id=request.conversation_id,
             ticket_id=request.ticket_id,
-            priority=request.priority
+            priority=request.priority,
         )
         return result
     except Exception as e:
@@ -231,7 +226,7 @@ async def create_ticket_and_start_conversation(
     subject: str,
     description: str,
     priority: str = "medium",
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ):
     """Create a ticket and start a conversation."""
     # Create ticket
@@ -241,10 +236,10 @@ async def create_ticket_and_start_conversation(
             customer_id=customer_id,
             subject=subject,
             description=description,
-            priority=priority
-        )
+            priority=priority,
+        ),
     )
-    
+
     # Handle initial message
     support_service = get_support_service()
     result = support_service.handle_customer_message(
@@ -252,20 +247,21 @@ async def create_ticket_and_start_conversation(
         customer_id=customer_id,
         message=description,
         ticket_id=ticket.id,
-        priority=priority
+        priority=priority,
     )
-    
-    return {
-        "ticket": ticket,
-        "conversation": result
-    }
+
+    return {"ticket": ticket, "conversation": result}
 
 
 # Serve static files and frontend
 try:
     frontend_path = os.path.join(os.path.dirname(__file__), "../../frontend")
     if os.path.exists(frontend_path):
-        app.mount("/static", StaticFiles(directory=os.path.join(frontend_path, "static")), name="static")
+        app.mount(
+            "/static",
+            StaticFiles(directory=os.path.join(frontend_path, "static")),
+            name="static",
+        )
 except Exception:
     pass  # Frontend might not exist yet
 
@@ -273,9 +269,10 @@ except Exception:
 @app.get("/chat", response_class=HTMLResponse)
 async def chat_page():
     """Serve the chat interface."""
-    html_path = os.path.join(os.path.dirname(__file__), "../../frontend/templates/chat.html")
+    html_path = os.path.join(
+        os.path.dirname(__file__), "../../frontend/templates/chat.html"
+    )
     if os.path.exists(html_path):
         with open(html_path, "r") as f:
             return f.read()
     return "<h1>Chat interface coming soon</h1>"
-

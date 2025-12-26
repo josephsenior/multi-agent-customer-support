@@ -9,14 +9,18 @@ import sys
 from typing import Optional
 
 # DEBUG: snapshot at import time
-print("DEBUG import: os.environ GEMINI_MODEL =", repr(os.environ.get('GEMINI_MODEL')), file=sys.stderr)
+print(
+    "DEBUG import: os.environ GEMINI_MODEL =",
+    repr(os.environ.get("GEMINI_MODEL")),
+    file=sys.stderr,
+)
 
 try:
     _HAS_GOOGLE_PALM = True
 except Exception:
     _HAS_GOOGLE_PALM = False
 
-from langchain_compat import init_chat_model  # noqa: E402
+from langchain.chat_models import init_chat_model  # noqa: E402
 
 
 def create_llm(
@@ -25,7 +29,11 @@ def create_llm(
     api_key: Optional[str] = None,
 ) -> object:
     # DEBUG: snapshot at function entry
-    print("DEBUG create_llm entry: os.environ GEMINI_MODEL =", repr(os.environ.get('GEMINI_MODEL')), file=sys.stderr)
+    print(
+        "DEBUG create_llm entry: os.environ GEMINI_MODEL =",
+        repr(os.environ.get("GEMINI_MODEL")),
+        file=sys.stderr,
+    )
     gemini_key = api_key or os.getenv("GEMINI_API_KEY")
     gemini_model = model_name or os.getenv("GEMINI_MODEL", "gemini-3-flash-preview")
 
@@ -42,9 +50,14 @@ def create_llm(
                     self.temperature = temperature
 
                 def invoke(self, prompt: str):
-                    return self.client.models.generate_content(model=self.model, contents=prompt)
+                    return self.client.models.generate_content(
+                        model=self.model, contents=prompt
+                    )
 
-            print(f"DEBUG create_llm final: GEMINI_MODEL={gemini_model} GEMINI_KEY={'set' if bool(gemini_key) else 'unset'}", file=sys.stderr)
+            print(
+                f"DEBUG create_llm final: GEMINI_MODEL={gemini_model} GEMINI_KEY={'set' if bool(gemini_key) else 'unset'}",
+                file=sys.stderr,
+            )
             return _GenAIWrapper(client, gemini_model, temperature)
         except Exception:
             pass
@@ -70,10 +83,11 @@ def create_llm(
         base_kwargs = {}
         if temperature is not None:
             base_kwargs["temperature"] = temperature
-        return init_chat_model(model_name=gemini_model, model_provider="google_genai", **base_kwargs)
+        return init_chat_model(
+            model_name=gemini_model, model_provider="google_genai", **base_kwargs
+        )
     except Exception as e:  # pragma: no cover - environment dependent
         raise ImportError(
             "Could not initialize Gemini model. Install google-genai SDK or langchain-google-genai. Original error: "
             + str(e)
         )
-

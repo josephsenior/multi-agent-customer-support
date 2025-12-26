@@ -16,6 +16,7 @@ Base = declarative_base()
 
 class TicketStatus(str, Enum):
     """Ticket status enumeration."""
+
     OPEN = "open"
     IN_PROGRESS = "in_progress"
     ESCALATED = "escalated"
@@ -25,6 +26,7 @@ class TicketStatus(str, Enum):
 
 class TicketPriority(str, Enum):
     """Ticket priority enumeration."""
+
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
@@ -33,8 +35,9 @@ class TicketPriority(str, Enum):
 
 class TicketDB(Base):
     """Database model for tickets."""
+
     __tablename__ = "tickets"
-    
+
     id = Column(Integer, primary_key=True, index=True)
     customer_id = Column(String, index=True)
     subject = Column(String)
@@ -50,6 +53,7 @@ class TicketDB(Base):
 
 class Ticket(BaseModel):
     """Pydantic model for tickets."""
+
     id: Optional[int] = None
     customer_id: str
     subject: str
@@ -61,13 +65,14 @@ class Ticket(BaseModel):
     updated_at: Optional[datetime] = None
     resolved_at: Optional[datetime] = None
     resolution: Optional[str] = None
-    
+
     class Config:
         from_attributes = True
 
 
 class TicketCreate(BaseModel):
     """Model for creating a new ticket."""
+
     customer_id: str
     subject: str
     description: str
@@ -76,8 +81,8 @@ class TicketCreate(BaseModel):
 
 class TicketUpdate(BaseModel):
     """Model for updating a ticket."""
+
     status: Optional[TicketStatus] = None
     priority: Optional[TicketPriority] = None
     assigned_agent: Optional[str] = None
     resolution: Optional[str] = None
-

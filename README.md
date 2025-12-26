@@ -1,4 +1,4 @@
-﻿#  Multi-Agent Customer Support System
+#  Multi-Agent Customer Support System
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-green.svg)](https://fastapi.tiangolo.com/)
@@ -246,12 +246,47 @@ The UI uses **FastAPI + HTML/JS** instead of Streamlit, providing:
 - **Multi-Agent Collaboration**: Specialized agents working together
 - **Priority Handling**: Different workflows for different priority levels
 
-##  Contributing
+## Development
 
-Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
+### Running Tests
 
-##  License
+```bash
+# Run all tests
+pytest
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+# Run tests with coverage
+pytest --cov=backend tests/
+```
+
+### Linting and Formatting
+
+This project uses `ruff` for linting and formatting.
+
+```bash
+# Check for linting issues
+ruff check .
+
+# Fix linting issues automatically
+ruff check --fix .
+
+# Format code
+ruff format .
+```
+
+### CI/CD
+
+This project uses GitHub Actions for continuous integration. The workflow includes:
+- Linting with `ruff`
+- Running tests with `pytest`
+
+## Contributing
+
+Contributions are welcome! Please read our [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
+
+### Community Files
+
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- [SECURITY.md](SECURITY.md)
+- [LICENSE](LICENSE)
 
 
