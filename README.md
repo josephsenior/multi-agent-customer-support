@@ -194,13 +194,6 @@ customer_support_agent/
 - `GEMINI_API_KEY`: Required for CrewAI agents
 - `DATABASE_URL`: Database connection string (defaults to SQLite)
 
-### Model Selection
-
-You can configure which Gemini model to use in the agent initialization. The default is `gpt-4`, but you can use:
-- `gpt-4`: Best quality
-- `gpt-4-turbo`: Good balance
-- `gpt-3.5-turbo`: Faster, lower cost
-
 ## Best Practices
 
 1. **Start with simple inquiries** to understand how agents respond
